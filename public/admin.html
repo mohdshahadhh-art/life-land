@@ -6,24 +6,24 @@
   <title>LifeLink // ADMIN COMMAND STATION</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <!-- Google Identity Services Library -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #121217;
-      --surface-elevated: #1a1a24;
-      --border: #27272a;
-      --border-highlight: #3f3f46;
-      --primary: #ff2a4b;
-      --primary-hover: #e11d48;
-      --text: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --text-dim: #71717a;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --info: #06b6d4;
+      --bg: #0b0b0f;
+      --surface: rgba(28, 28, 34, 0.68);
+      --surface-elevated: rgba(44, 44, 52, 0.72);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-highlight: rgba(255, 255, 255, 0.22);
+      --primary: #ff3b30;
+      --primary-hover: #ff5147;
+      --text: #f5f5f7;
+      --text-muted: #a1a1a6;
+      --text-dim: #6e6e73;
+      --success: #34c759;
+      --warning: #ff9f0a;
+      --info: #0a84ff;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,22 +31,29 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Plus Jakarta Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      background-image:
+        radial-gradient(at 15% 10%, rgba(255, 59, 48, 0.14) 0px, transparent 48%),
+        radial-gradient(at 85% 15%, rgba(10, 132, 255, 0.14) 0px, transparent 48%),
+        radial-gradient(at 50% 85%, rgba(191, 90, 242, 0.10) 0px, transparent 55%);
+      background-attachment: fixed;
     }
 
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .display { font-family: 'Space Grotesk', sans-serif; }
+    .mono { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; }
+    .display { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", sans-serif; letter-spacing: -0.025em; }
 
     /* Top Telemetry Header */
     .telemetry-bar {
-      background: #000000;
+      background: rgba(15, 15, 18, 0.85);
+      backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
-      padding: 8px 20px;
-      font-size: 0.75rem;
+      padding: 8px 24px;
+      font-size: 0.72rem;
       color: var(--text-muted);
       display: flex;
       justify-content: space-between;
@@ -57,28 +64,35 @@
 
     .status-pulse-dot {
       display: inline-block;
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--success);
-      box-shadow: 0 0 8px var(--success);
+      box-shadow: 0 0 10px rgba(52, 199, 89, 0.8);
       margin-right: 6px;
-      animation: pulse 2s infinite;
+      animation: pulse 2.2s infinite ease-in-out;
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
-    /* Admin Navbar */
+    /* Admin Navbar (macOS Frosted Toolbar) */
     .admin-navbar {
-      background: var(--surface);
+      background: rgba(24, 24, 29, 0.72);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
       border-bottom: 1px solid var(--border);
-      padding: 16px 24px;
+      padding: 14px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 90;
     }
 
     .brand-group {
@@ -88,19 +102,18 @@
     }
 
     .brand-badge {
-      background: var(--primary);
+      background: linear-gradient(135deg, #ff3b30, #ff2d55);
       color: white;
       font-size: 0.7rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 4px;
-      letter-spacing: 0.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
     }
 
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.03em;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -111,56 +124,59 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 0.83rem;
+      font-weight: 600;
       padding: 8px 16px;
-      border-radius: 6px;
+      border-radius: 9999px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
       text-decoration: none;
       border: 1px solid transparent;
       font-family: inherit;
     }
+    .btn:active {
+      transform: scale(0.97);
+    }
 
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(180deg, #ff453a 0%, #ff2d55 100%);
       color: white;
+      box-shadow: 0 4px 16px rgba(255, 59, 48, 0.3);
     }
     .btn-primary:hover {
-      background: var(--primary-hover);
-      box-shadow: 0 0 15px rgba(255, 42, 75, 0.4);
+      filter: brightness(1.06);
+      box-shadow: 0 6px 22px rgba(255, 59, 48, 0.42);
     }
 
     .btn-secondary {
-      background: var(--surface-elevated);
+      background: rgba(255, 255, 255, 0.10);
       color: var(--text);
-      border-color: var(--border);
+      border-color: rgba(255, 255, 255, 0.14);
     }
     .btn-secondary:hover {
-      background: #272732;
-      border-color: var(--border-highlight);
+      background: rgba(255, 255, 255, 0.18);
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      color: #ef4444;
-      border-color: rgba(239, 68, 68, 0.3);
+      background: rgba(255, 59, 48, 0.16);
+      color: #ff6961;
+      border-color: rgba(255, 59, 48, 0.3);
     }
     .btn-danger:hover {
-      background: #ef4444;
+      background: #ff3b30;
       color: white;
     }
 
     .btn-sm {
-      padding: 5px 10px;
-      font-size: 0.78rem;
+      padding: 6px 12px;
+      font-size: 0.76rem;
     }
 
     /* Layout */
     .container {
       max-width: 1300px;
       margin: 0 auto;
-      padding: 24px 20px 60px;
+      padding: 26px 24px 64px;
       width: 100%;
       flex: 1;
     }
@@ -170,59 +186,59 @@
       max-width: 440px;
       margin: 60px auto;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 32px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--border-highlight);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       position: relative;
     }
 
     .auth-gate::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--info));
+      content: none;
     }
 
     .input-field {
       width: 100%;
-      background: #09090b;
+      background: rgba(0, 0, 0, 0.35);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 10px 14px;
-      border-radius: 6px;
+      border-radius: 12px;
       font-family: inherit;
       font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.2s;
+      transition: all 0.2s ease;
     }
     .input-field:focus {
-      border-color: var(--primary);
+      border-color: var(--info);
+      box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.2);
     }
 
-    /* Navigation Tabs */
+    /* Navigation Tabs (Apple Segmented Pill Bar) */
     .admin-nav {
-      display: flex;
+      display: inline-flex;
       gap: 4px;
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 4px;
       margin-bottom: 24px;
       overflow-x: auto;
+      max-width: 100%;
     }
 
     .nav-tab {
-      padding: 12px 20px;
+      padding: 9px 16px;
       background: none;
       border: none;
+      border-radius: 9999px;
       color: var(--text-muted);
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
-      transition: all 0.2s;
+      transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
       white-space: nowrap;
       display: flex;
       align-items: center;
@@ -232,17 +248,21 @@
       color: var(--text);
     }
     .nav-tab.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
-    /* Cards */
+    /* Frosted Glass Cards */
     .card {
       background: var(--surface);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 22px;
       padding: 24px;
       margin-bottom: 24px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .card-header {
@@ -272,17 +292,20 @@
 
     .kpi-box {
       background: var(--surface);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 20px;
       padding: 20px;
       position: relative;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .kpi-label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.05em;
       margin-bottom: 6px;
     }
 
@@ -296,15 +319,15 @@
     /* Coverage Grid */
     .coverage-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
       gap: 12px;
       margin-bottom: 24px;
     }
 
     .coverage-card {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 16px;
       padding: 14px;
       text-align: center;
       border-top: 3px solid var(--border);
@@ -323,8 +346,8 @@
     .table-container {
       overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.22);
     }
 
     table {
@@ -335,69 +358,67 @@
     }
 
     th {
-      background: #0d0d11;
+      background: rgba(255, 255, 255, 0.04);
       padding: 12px 16px;
       font-weight: 700;
       color: var(--text-muted);
       border-bottom: 1px solid var(--border);
       text-transform: uppercase;
       font-size: 0.72rem;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.05em;
     }
 
     td {
       padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       vertical-align: middle;
     }
 
-    tr:hover { background: rgba(255,255,255,0.02); }
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 0.7rem;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.3px;
     }
-
-    .badge-verified { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
-    .badge-unverified { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
-    .badge-admin { background: rgba(139, 92, 246, 0.15); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.3); }
-    .badge-google { background: rgba(66, 133, 244, 0.15); color: #60a5fa; border: 1px solid rgba(66, 133, 244, 0.35); }
-    .badge-email { background: rgba(161, 161, 170, 0.12); color: #d4d4d8; border: 1px solid rgba(161, 161, 170, 0.3); }
+    .badge-verified { background: rgba(52, 199, 89, 0.16); color: #34c759; border: 1px solid rgba(52, 199, 89, 0.28); }
+    .badge-unverified { background: rgba(255, 159, 10, 0.16); color: #ff9f0a; border: 1px solid rgba(255, 159, 10, 0.28); }
+    .badge-admin { background: rgba(255, 59, 48, 0.18); color: #ff6961; border: 1px solid rgba(255, 59, 48, 0.3); }
+    .badge-google { background: rgba(10, 132, 255, 0.16); color: #64d2ff; border: 1px solid rgba(10, 132, 255, 0.28); }
+    .badge-email { background: rgba(255, 255, 255, 0.10); color: #e5e5ea; border: 1px solid rgba(255, 255, 255, 0.16); }
 
     .avatar-sm {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       object-fit: cover;
-      border: 1px solid var(--border);
     }
 
-    /* Toast */
     .toast-container {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 300;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-
     .toast {
-      background: var(--surface-elevated);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: rgba(28, 28, 30, 0.88);
+      backdrop-filter: blur(24px);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-left: 4px solid var(--primary);
       padding: 12px 18px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      border-radius: 16px;
+      font-size: 0.84rem;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     }
   </style>
 </head>
